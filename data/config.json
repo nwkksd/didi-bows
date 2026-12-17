@@ -1,5 +1,5 @@
 {
-  "shopName": "didi bows",
+  "shopName": "Didi Bows",
   "currency": "грн",
 
   "languages": ["uk", "ru", "en"],
@@ -15,7 +15,7 @@
 
   "orders": {
     "web3formsKey": "",
-    "orderEmailSubject": "Нове замовлення didi bows"
+    "orderEmailSubject": "Нове замовлення Didi Bows"
   },
 
   "payment": {

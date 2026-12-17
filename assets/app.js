@@ -1,4 +1,4 @@
-/* didi bows — логіка магазину. Товари: data/products.json, налаштування: data/config.json */
+/* Didi Bows — логіка магазину. Товари: data/products.json, налаштування: data/config.json */
 (() => {
   "use strict";
 
@@ -25,7 +25,7 @@
 
   function setLang(l) {
     lang = CFG.languages.includes(l) ? l : CFG.defaultLanguage;
-    store.set("lang", lang);
+    
     document.documentElement.lang = lang;
     $$("[data-i18n]").forEach((el) => (el.textContent = T(el.dataset.i18n)));
     $("#lang").innerHTML = CFG.languages.map((l) => `<button data-lang="${l}" class="${l === lang ? "on" : ""}" aria-pressed="${l === lang}" title="${esc(I18N[l].langName)}">${I18N[l].short}</button>`).join("");
@@ -305,7 +305,7 @@
     if (!CFG.orders.web3formsKey) return "nokey";
     const r = await fetch("https://api.web3forms.com/submit", {
       method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(Object.assign({ access_key: CFG.orders.web3formsKey, from_name: "didi bows сайт" }, payload))
+      body: JSON.stringify(Object.assign({ access_key: CFG.orders.web3formsKey, from_name: "Didi Bows сайт" }, payload))
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.success) throw new Error(j.message || "send failed");
@@ -404,7 +404,7 @@
     if (page === "catalog") fillGrid(arg);
     if (page === "checkout") updateNpFields();
     const p = page === "p" && byId(arg);
-    document.title = (p ? L(p.name) + " — " : "") + "didi bows";
+    document.title = (p ? L(p.name) + " — " : "") + "Didi Bows";
   }
   function updateNpFields() {
     const f = $("#coForm"); if (!f) return;
@@ -425,7 +425,7 @@
   /* ---------- events ---------- */
   document.addEventListener("click", (e) => {
     const t = e.target.closest("button, [data-add]"); if (!t) return;
-    if (t.dataset.lang) return setLang(t.dataset.lang);
+    if (t.dataset.lang) { store.set("langChosen", t.dataset.lang); return setLang(t.dataset.lang); }
     if (t.id === "burger") { const o = $("#nav").classList.toggle("open"); t.setAttribute("aria-expanded", o); return; }
     if (t.dataset.add) { const p = byId(t.dataset.add); return addToCart(p.id, (p.colors || [])[0]); }
     if (t.dataset.color) {
@@ -481,8 +481,7 @@
       CFG = cfg; PRODUCTS = prods;
       $("#year").textContent = new Date().getFullYear();
       updateCount();
-      const nav = (navigator.language || "").slice(0, 2);
-      setLang(store.get("lang", null) || (CFG.languages.includes(nav) && nav !== "en" ? nav : CFG.defaultLanguage));
+      setLang(store.get("langChosen", null) || CFG.defaultLanguage);
     })
     .catch((e) => { main.innerHTML = `<div class="wrap"><p class="msg-err">Помилка завантаження даних: ${esc(e.message)}. Перевірте, що файли data/*.json записані без помилок (коми, лапки).</p></div>`; });
 })();
