@@ -83,7 +83,22 @@
     el.hidden = !n; el.textContent = n;
     el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
   }
-  function addToCart(id, color, qty = 1) {
+  function flyToCart(from, color, icon) {
+    const target = $(".cart-btn");
+    if (!from || !target || !from.getBoundingClientRect || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const a = from.getBoundingClientRect(), b = target.getBoundingClientRect();
+    const el = document.createElement("div"); el.className = "fly"; el.innerHTML = art(icon || "bow", color || "pink", false);
+    document.body.appendChild(el);
+    const x0 = a.left + a.width / 2 - 22, y0 = a.top + a.height / 2 - 22, x1 = b.left + b.width / 2 - 22, y1 = b.top + b.height / 2 - 22;
+    const anim = el.animate([
+      { transform: `translate(${x0}px, ${y0}px) scale(.6)`, opacity: 0 },
+      { transform: `translate(${x0 + (x1 - x0) * .35}px, ${Math.max(70, Math.min(y0, y1) - 80)}px) scale(1.15)`, opacity: 1, offset: .4 },
+      { transform: `translate(${x1}px, ${y1}px) scale(.35)`, opacity: .6 }
+    ], { duration: 750, easing: "cubic-bezier(.5,0,.4,1)" });
+    anim.onfinish = () => { el.remove(); target.classList.remove("wiggle"); void target.offsetWidth; target.classList.add("wiggle"); };
+  }
+  function addToCart(id, color, qty = 1, from) {
+    const pp = byId(id); flyToCart(from, color || (pp.colors || [])[0], catOf(pp).icon);
     const ex = cart.find((l) => l.id === id && l.color === (color || ""));
     if (ex) ex.qty = Math.min(99, ex.qty + qty); else cart.push({ id, color: color || "", qty });
     saveCart(); toast(T("added") + " 🎀");
@@ -110,7 +125,7 @@
   const tagsHtml = (p) => (p.tags || []).map((t) => `<span class="tag tag--${esc(t)}">${esc(T("tag_" + t))}</span>`).join("") + (p.madeToOrder || p.inStock === false ? `<span class="tag">${T("made_to_order")}</span>` : "");
   function card(p) {
     const dots = (p.colors || []).slice(0, 5).map((c) => `<i class="dot" style="background:${HEX[c] || "#eee"}" title="${esc(colorName(c))}"></i>`).join("");
-    return `<article class="card fade-in">
+    return `<article class="card">
       <a class="card__img" href="#/p/${esc(p.id)}" aria-label="${esc(L(p.name))}">${pic(p)}<div class="card__tags">${tagsHtml(p)}</div></a>
       <div class="card__body">
         <a class="card__name" href="#/p/${esc(p.id)}">${esc(L(p.name))}</a>
@@ -126,14 +141,14 @@
     const pop = visibleProducts().filter((p) => (p.tags || []).includes("hit")).slice(0, 8);
     const sets = visibleProducts().filter((p) => p.category === "sets").slice(0, 4);
     return `
-    <section class="wrap hero fade-in">
+    <section class="wrap hero">
       <div>
         <h1>${T("hero_title")}</h1>
         <p class="muted">${T("hero_text")}</p>
         <div class="hero__btns"><a class="btn" href="#/catalog">${T("hero_btn")}</a><a class="btn btn--ghost" href="#/custom">${T("hero_btn2")}</a></div>
         <div class="badges"><span class="badge">🎀 ${T("badge_handmade")}</span><span class="badge">📦 ${T("badge_delivery")}</span><span class="badge">🎨 ${T("badge_custom")}</span></div>
       </div>
-      <div class="hero__art">${art("bow", "pink", false)}</div>
+      <div class="hero__art">${art("bow", "pink", false)}${[[14,22,0],[78,16,.8],[84,70,1.6],[18,76,2.3],[50,8,1.2]].map(([x,y,d])=>`<span class="sparkle" style="left:${x}%;top:${y}%;animation-delay:${d}s">✦</span>`).join("")}</div>
     </section>
     <section class="wrap section"><div class="section__head"><h2>${T("categories")}</h2></div><div class="cats">${visibleCats().map(catTile).join("")}</div></section>
     ${pop.length ? `<section class="wrap section"><div class="section__head"><h2>${T("popular")}</h2><a href="#/catalog">${T("see_all")} →</a></div><div class="grid">${pop.map(card).join("")}</div></section>` : ""}
@@ -144,7 +159,7 @@
   let catState = { q: "", sort: "default" };
   function pageCatalog(cat) {
     const chips = [`<a class="chip ${!cat ? "on" : ""}" href="#/catalog">${T("all")}</a>`].concat(visibleCats().map((c) => `<a class="chip ${cat === c.id ? "on" : ""}" href="#/catalog/${c.id}">${esc(L(c.name))}</a>`)).join("");
-    return `<section class="wrap fade-in">
+    return `<section class="wrap">
       <h1>${cat ? esc(L((CFG.categories.find((c) => c.id === cat) || {}).name)) : T("nav_catalog")}</h1>
       <div class="filters"><div class="chips">${chips}</div>
         <div class="filters__right">
@@ -163,6 +178,7 @@
     else if (catState.sort === "new") list.sort((a, b) => ((b.tags || []).includes("new") ? 1 : 0) - ((a.tags || []).includes("new") ? 1 : 0));
     else list.sort((a, b) => rank(a) - rank(b));
     $("#grid").innerHTML = list.length ? list.map(card).join("") : `<p class="muted">${T("nothing_found")}</p>`;
+    animateIn($("#grid"));
   }
 
   function pageProduct(id) {
@@ -172,7 +188,7 @@
     const sel = colors[0] || "";
     const imgs = p.images || [];
     const inc = (p.includes || []).map(byId).filter(Boolean);
-    return `<section class="wrap fade-in">
+    return `<section class="wrap">
       <a class="back" href="#/catalog/${esc(p.category)}">${T("back")}</a>
       <div class="product">
         <div class="gallery"><div class="gallery__main" id="gmain">${pic(p, sel)}</div>
@@ -197,8 +213,8 @@
   }
 
   function pageCart() {
-    if (!cart.length) return `<section class="wrap empty fade-in">${art("bow", "lavender", false)}<h2>${T("cart_empty")}</h2><a class="btn" href="#/catalog">${T("cart_empty_btn")}</a></section>`;
-    return `<section class="wrap fade-in"><h1>${T("cart")}</h1><div class="cart">
+    if (!cart.length) return `<section class="wrap empty">${art("bow", "lavender", false)}<h2>${T("cart_empty")}</h2><a class="btn" href="#/catalog">${T("cart_empty_btn")}</a></section>`;
+    return `<section class="wrap"><h1>${T("cart")}</h1><div class="cart">
       <div class="box">${cart.map((l, i) => { const p = byId(l.id); return `<div class="line">
         <a class="line__img" href="#/p/${esc(p.id)}">${pic(p, l.color)}</a>
         <div><a class="card__name" href="#/p/${esc(p.id)}">${esc(L(p.name))}</a>
@@ -239,7 +255,7 @@
     if (pay.codEnabled) opts.push(["cod", T("pay_cod"), pay.codNote]);
     const saved = store.get("customer", {});
     setTimeout(() => { for (const k in saved) { const el = $("#f_" + k); if (el && !el.value) el.value = saved[k]; } }, 0);
-    return `<section class="wrap fade-in"><a class="back" href="#/cart">${T("back")}</a><h1>${T("co_title")}</h1>
+    return `<section class="wrap"><a class="back" href="#/cart">${T("back")}</a><h1>${T("co_title")}</h1>
     <form id="coForm" class="cart" novalidate>
       <div style="display:grid;gap:18px">
         <div class="box"><h3>${T("co_contacts")}</h3>
@@ -272,7 +288,7 @@
 
   function pageCustom() {
     const types = I18N[lang].custom_types.concat(T("custom_type_other"));
-    return `<section class="wrap fade-in prose" style="max-width:720px"><h1>${T("custom_title")}</h1><p class="muted">${T("custom_intro")}</p>
+    return `<section class="wrap prose" style="max-width:720px"><h1>${T("custom_title")}</h1><p class="muted">${T("custom_intro")}</p>
       <form class="box" id="customForm" novalidate>
         <div class="field"><label>${T("custom_type")}</label><div class="seg">${types.map((t, i) => `<label><input type="radio" name="type" value="${esc(t)}" ${i ? "" : "checked"}><span>${esc(t)}</span></label>`).join("")}</div></div>
         <div class="row2">${field("colors", T("custom_colors"), {})}${field("qty", T("custom_qty"), { type: "number", min: 1 })}</div>
@@ -287,7 +303,7 @@
 
   function pageInfo() {
     const pay = CFG.payment;
-    return `<section class="wrap fade-in prose"><h1>${T("info_title")}</h1>
+    return `<section class="wrap prose"><h1>${T("info_title")}</h1>
       <div class="cards2">
         <div class="box"><h3>📦 ${T("info_delivery_h")}</h3><p>${T("info_delivery", { cost: esc(CFG.delivery.approxCost), free: money(CFG.delivery.freeFrom), days: days() })}</p></div>
         <div class="box"><h3>💳 ${T("info_pay_h")}</h3><p>• ${T("info_pay_card")}${pay.onlinePayLink ? "<br>• " + T("info_pay_online") : ""}${pay.codEnabled ? "<br>• " + T("info_pay_cod") : ""}</p></div>
@@ -295,7 +311,7 @@
         <div class="box"><h3>🎀 ${T("info_care_h")}</h3><p>${T("info_care")}</p></div>
       </div></section>`;
   }
-  const pageAbout = () => `<section class="wrap fade-in"><div class="hero"><div class="prose"><h1>${T("about_title")}</h1><p>${T("about_text")}</p><p>${T("about_text2")}</p><a class="btn" href="#/custom">${T("custom_cta_btn")}</a></div><div class="hero__art" style="order:0">${art("gift", "lavender", false)}</div></div></section>`;
+  const pageAbout = () => `<section class="wrap"><div class="hero"><div class="prose"><h1>${T("about_title")}</h1><p>${T("about_text")}</p><p>${T("about_text2")}</p><a class="btn" href="#/custom">${T("custom_cta_btn")}</a></div><div class="hero__art" style="order:0">${art("gift", "lavender", false)}</div></div></section>`;
   const pageNotFound = () => `<section class="wrap empty">${art("bow", "lavender", false)}<h2>404</h2><a class="btn" href="#/">${T("nav_home")}</a></section>`;
 
   /* ---------- order sending ---------- */
@@ -359,7 +375,7 @@
     const payBox = o.pay === "card" ? `<p>${esc(T("thanks_card", { card: pay.cardNumber, holder: pay.cardHolder, bank: pay.bankName, sum: money(o.total), id: o.id }))}</p><button class="btn btn--sm btn--ghost" data-copy="${esc(pay.cardNumber.replace(/\s/g, ""))}">${T("copy")}</button>`
       : o.pay === "online" ? `<a class="btn" href="${esc(pay.onlinePayLink)}" target="_blank" rel="noopener">${T("thanks_online_btn")} (${money(o.total)})</a>` : `<p>${T("thanks_cod")}</p>`;
     const contactLinks = [c.telegram && `<a class="btn btn--sm btn--lav" target="_blank" rel="noopener" href="https://t.me/${esc(c.telegram.replace(/^@/, ""))}">Telegram</a>`, c.instagram && `<a class="btn btn--sm btn--lav" target="_blank" rel="noopener" href="https://instagram.com/${esc(c.instagram.replace(/^@/, ""))}">Instagram</a>`, c.email && `<a class="btn btn--sm btn--lav" href="mailto:${esc(c.email)}?subject=${encodeURIComponent("Замовлення " + o.id)}&body=${encodeURIComponent(o.text)}">E-mail</a>`].filter(Boolean).join(" ");
-    return `<section class="wrap thanks fade-in">${art("gift", "pink", false).replace("<svg", '<svg style="width:150px;margin:0 auto"')}
+    return `<section class="wrap thanks">${art("gift", "pink", false).replace("<svg", '<svg style="width:150px;margin:0 auto"')}
       <h1>${o.status === "ok" ? T("thanks_title") : T("fallback_title")}</h1>
       <p>${T("thanks_text", { id: o.id })}</p>
       ${o.status !== "ok" ? `<div class="box"><p>${T("fallback_text")}</p><div class="order-text">${esc(o.text)}</div><p style="margin-top:12px"><button class="btn btn--sm" data-copy-order>${T("copy")}</button> ${contactLinks}</p></div>` : ""}
@@ -382,8 +398,28 @@
     else f.outerHTML = `<div class="box"><p>${T("fallback_text")}</p><div class="order-text">${esc(text)}</div><p style="margin-top:12px"><button class="btn btn--sm" data-copy="${esc(text)}">${T("copy")}</button></p></div>`;
   }
 
+  function removeLine(i, btn) {
+    const line = btn.closest(".line");
+    const done = () => { cart.splice(i, 1); saveCart(); route(true); };
+    if (!line || matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
+    line.classList.add("out"); setTimeout(done, 320);
+  }
+
+  /* ---------- animations ---------- */
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .08 }) : null;
+  function animateIn(root = main) {
+    const groups = new Map();
+    $$(".card, .cat, .box, .section__head, .cta, .includes, .cards2 > *", root).forEach((el) => {
+      if (el.classList.contains("reveal") || el.closest(".reveal:not(.in)") && el.closest(".reveal") !== el) return;
+      const parent = el.parentElement, n = groups.get(parent) || 0; groups.set(parent, n + 1);
+      el.style.setProperty("--d", Math.min(n, 8) * 0.07 + "s");
+      el.classList.add("reveal");
+      if (io) io.observe(el); else el.classList.add("in");
+    });
+  }
+
   /* ---------- router ---------- */
-  function route() {
+  function route(quiet) {
     const parts = (location.hash.replace(/^#\/?/, "") || "").split("/").map(decodeURIComponent);
     const [page, arg] = parts;
     $$(".nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#/" + parts.filter(Boolean).join("/")));
@@ -401,7 +437,9 @@
       default: html = pageNotFound();
     }
     main.innerHTML = html;
+    if (!quiet) { main.classList.remove("page-in"); void main.offsetWidth; main.classList.add("page-in"); }
     if (page === "catalog") fillGrid(arg);
+    if (!quiet) animateIn();
     if (page === "checkout") updateNpFields();
     const p = page === "p" && byId(arg);
     document.title = (p ? L(p.name) + " — " : "") + "Didi Bows";
@@ -427,7 +465,7 @@
     const t = e.target.closest("button, [data-add]"); if (!t) return;
     if (t.dataset.lang) { store.set("langChosen", t.dataset.lang); return setLang(t.dataset.lang); }
     if (t.id === "burger") { const o = $("#nav").classList.toggle("open"); t.setAttribute("aria-expanded", o); return; }
-    if (t.dataset.add) { const p = byId(t.dataset.add); return addToCart(p.id, (p.colors || [])[0]); }
+    if (t.dataset.add) { const p = byId(t.dataset.add); return addToCart(p.id, (p.colors || [])[0], 1, t); }
     if (t.dataset.color) {
       $$(".swatch").forEach((s) => { s.classList.toggle("on", s === t); s.setAttribute("aria-pressed", s === t); });
       $("#cname").textContent = colorName(t.dataset.color);
@@ -436,9 +474,9 @@
     }
     if (t.dataset.thumb != null) { const p = byId($("#buy").dataset.id); $("#gmain").innerHTML = pic(p, null, +t.dataset.thumb); $$(".thumbs button").forEach((b) => b.classList.toggle("on", b === t)); return; }
     if (t.dataset.q) { const el = $("#pq"); el.textContent = Math.max(1, Math.min(99, +el.textContent + +t.dataset.q)); return; }
-    if (t.id === "buy") { const c = $(".swatch.on"); addToCart(t.dataset.id, c ? c.dataset.color : "", +$("#pq").textContent); t.textContent = T("added"); setTimeout(() => (t.textContent = T("add_to_cart")), 1200); return; }
-    if (t.dataset.lq != null) { const l = cart[+t.dataset.lq]; l.qty = Math.max(0, Math.min(99, l.qty + +t.dataset.d)); if (!l.qty) cart.splice(+t.dataset.lq, 1); saveCart(); return route(); }
-    if (t.dataset.rm != null) { cart.splice(+t.dataset.rm, 1); saveCart(); return route(); }
+    if (t.id === "buy") { const c = $(".swatch.on"); addToCart(t.dataset.id, c ? c.dataset.color : "", +$("#pq").textContent, $("#gmain")); t.textContent = T("added"); setTimeout(() => (t.textContent = T("add_to_cart")), 1200); return; }
+    if (t.dataset.lq != null) { const l = cart[+t.dataset.lq]; l.qty = Math.max(0, Math.min(99, l.qty + +t.dataset.d)); if (!l.qty) return removeLine(+t.dataset.lq, t); saveCart(); return route(true); }
+    if (t.dataset.rm != null) return removeLine(+t.dataset.rm, t);
     if (t.dataset.copy != null || t.hasAttribute("data-copy-order")) {
       const txt = t.dataset.copy ?? lastOrder.data.text;
       navigator.clipboard?.writeText(txt).then(() => toast(T("copied")), () => {});
@@ -448,7 +486,7 @@
   document.addEventListener("submit", (e) => {
     if (e.target.id === "promoForm") {
       e.preventDefault(); promo = $("#promoIn").value.trim(); store.set("promo", promo);
-      const s = $("#summary"); s.innerHTML = summaryHtml(!$("#coForm")); return;
+      const s = $("#summary"); s.innerHTML = summaryHtml(!$("#coForm")); const box = s.closest(".summary") || s; box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash"); return;
     }
     if (e.target.id === "coForm") return submitOrder(e);
     if (e.target.id === "customForm") return submitCustom(e);
@@ -474,6 +512,9 @@
     ].filter(Boolean);
     $("#footerContacts").innerHTML = links.join("") || `<a href="#/custom">${T("nav_custom")}</a>`;
   }
+
+  const onScroll = () => $(".header").classList.toggle("scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   /* ---------- start ---------- */
   Promise.all([fetch("data/config.json").then((r) => r.json()), fetch("data/products.json").then((r) => r.json())])

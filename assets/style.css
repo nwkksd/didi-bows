@@ -235,4 +235,114 @@ textarea.input { min-height: 110px; resize: vertical; }
 
 .fade-in { animation: fade .35s ease; }
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+
+/* ---------- Анімації ---------- */
+:root { --ease: cubic-bezier(.22, 1, .36, 1); --spring: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* Перехід між сторінками */
+.main.page-in > * { animation: pageIn .55s var(--ease) both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px); } }
+
+/* Поява при прокручуванні */
+.reveal { opacity: 0; transform: translateY(22px) scale(.98); transition: opacity .7s var(--ease), transform .7s var(--ease), box-shadow .25s, border-color .25s; transition-delay: var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+.card.reveal.in:hover { transform: translateY(-6px); transition-delay: 0s; }
+.cat.reveal.in:hover { transform: translateY(-4px); transition-delay: 0s; }
+
+/* Шапка */
+.header { transition: box-shadow .3s, background .3s; }
+.header.scrolled { box-shadow: 0 6px 24px rgba(200, 140, 170, .14); background: rgba(255, 251, 252, .95); }
+.logo__bow { transition: transform .5s var(--spring); }
+.logo:hover .logo__bow { transform: rotate(-12deg) scale(1.12); }
+.nav a { position: relative; transition: background .25s, color .25s; }
+.icon-btn { transition: background .25s, transform .3s var(--spring); }
+.icon-btn:hover { transform: scale(1.08); }
+.cart-btn.wiggle svg { animation: wiggle .6s var(--spring); }
+@keyframes wiggle { 25% { transform: rotate(-14deg); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-4deg); } }
+.lang button { transition: background .3s, color .3s, box-shadow .3s; }
+@media (max-width: 900px) {
+  .nav { transition: transform .45s var(--ease), visibility .45s; }
+  .nav a { opacity: 0; transform: translateX(-12px); transition: opacity .35s, transform .35s var(--ease), background .25s; }
+  .nav.open a { opacity: 1; transform: none; }
+  .nav.open a:nth-child(2) { transition-delay: .05s; } .nav.open a:nth-child(3) { transition-delay: .1s; }
+  .nav.open a:nth-child(4) { transition-delay: .15s; } .nav.open a:nth-child(5) { transition-delay: .2s; }
+  .burger span { transition: transform .35s var(--ease), opacity .2s; }
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+}
+
+/* Кнопки */
+.btn { transition: transform .3s var(--spring), box-shadow .3s, background .25s; position: relative; overflow: hidden; }
+.btn:hover { transform: translateY(-2px) scale(1.02); }
+.btn:active { transform: scale(.96); transition-duration: .1s; }
+.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); }
+.btn:not(.btn--ghost):hover::after { transform: translateX(120%); transition: transform .8s var(--ease); }
+.btn--ghost:hover { box-shadow: inset 0 0 0 2px var(--pink-deep); }
+.add-mini { transition: background .25s, color .25s, transform .35s var(--spring); }
+.add-mini:hover { transform: rotate(90deg) scale(1.1); }
+.add-mini:active { transform: scale(.85); }
+.chip { transition: background .3s, color .3s, border-color .3s, transform .3s var(--spring); }
+.chip:hover { transform: translateY(-2px); }
+.swatch, .seg span, .radio-card, .qty button { transition: background .25s, border-color .25s, transform .3s var(--spring); }
+.swatch:hover, .seg label:hover span { transform: translateY(-2px); }
+.swatch i { transition: transform .35s var(--spring); }
+.swatch.on i { transform: scale(1.15); }
+.qty button:active { transform: scale(.8); }
+.radio-card:hover { border-color: var(--pink); }
+.input { transition: border-color .25s, box-shadow .25s; }
+.input:focus { box-shadow: 0 0 0 4px rgba(156, 134, 211, .15); }
+.field.invalid .input { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+
+/* Картки */
+.card__img { overflow: hidden; }
+.card__img > svg, .card__img > img { transition: transform .8s var(--ease); }
+.card:hover .card__img > svg, .card:hover .card__img > img { transform: scale(1.07) rotate(-1deg); }
+.cat svg { transition: transform .5s var(--spring); }
+.cat:hover svg { transform: scale(1.12) rotate(-6deg); }
+.tag { animation: tagIn .5s var(--spring) both .3s; }
+@keyframes tagIn { from { opacity: 0; transform: scale(.6); } }
+
+/* Головний екран */
+.hero h1, .hero p, .hero__btns, .badges { animation: heroIn .9s var(--ease) both; }
+.hero p { animation-delay: .12s; } .hero__btns { animation-delay: .24s; } .badges { animation-delay: .36s; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(24px); } }
+.hero__art { animation: blob 14s ease-in-out infinite, heroArt 1s var(--ease) both; }
+@keyframes blob {
+  0%, 100% { border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; }
+  33% { border-radius: 55% 45% 40% 60% / 45% 60% 40% 55%; }
+  66% { border-radius: 45% 55% 60% 40% / 60% 40% 60% 40%; }
+}
+@keyframes heroArt { from { opacity: 0; transform: scale(.85) rotate(-6deg); } }
+.sparkle { position: absolute; color: #fff; font-size: 22px; opacity: 0; animation: twinkle 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: .95; transform: scale(1) rotate(25deg); } }
+.badge { transition: transform .3s var(--spring), box-shadow .3s; }
+.badge:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+/* Сторінка товару */
+.gallery__main > * { animation: swap .5s var(--ease); }
+@keyframes swap { from { opacity: 0; transform: scale(1.04); } }
+.product__price { animation: heroIn .7s var(--ease) both .15s; }
+
+/* Кошик */
+.line { transition: opacity .35s, transform .35s var(--ease); }
+.line.out { opacity: 0; transform: translateX(30px); }
+.progress i { transition: width .8s var(--ease); }
+.sum-row span:last-child { transition: color .3s; }
+.summary.flash .sum-row--total { animation: flash .7s; }
+@keyframes flash { 40% { color: var(--pink-deep); transform: scale(1.03); } }
+
+/* Політ у кошик */
+.fly { position: fixed; z-index: 60; width: 44px; height: 44px; pointer-events: none; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; }
+.fly svg { width: 34px; height: 34px; }
+
+/* Сповіщення */
+.toast { transition: transform .5s var(--spring), visibility .5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .sparkle, .fly { display: none; }
+}
