@@ -1,0 +1,219 @@
+[
+  {
+    "id": "bow-classic",
+    "category": "bows",
+    "name": { "uk": "Бантик «Класика» з атласу", "ru": "Бантик «Классика» из атласа", "en": "Classic satin bow" },
+    "description": {
+      "uk": "Пишний бантик з атласної стрічки 4 см на зручному затискачі. Тримає форму, не м'ється.",
+      "ru": "Пышный бантик из атласной ленты 4 см на удобном зажиме. Держит форму, не мнётся.",
+      "en": "A fluffy bow made of 4 cm satin ribbon on a comfy clip. Holds its shape."
+    },
+    "price": 120,
+    "colors": ["pink", "lavender", "white", "mint", "peach"],
+    "tags": ["hit"],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "bow-big",
+    "category": "bows",
+    "name": { "uk": "Великий бант-шлейф", "ru": "Большой бант-шлейф", "en": "Big ribbon bow with tails" },
+    "description": {
+      "uk": "Об'ємний бант з довгими хвостиками — для свята, фотосесії чи щодня.",
+      "ru": "Объёмный бант с длинными хвостиками — для праздника, фотосессии или на каждый день.",
+      "en": "A big bow with long tails — for parties, photoshoots or every day."
+    },
+    "price": 180,
+    "colors": ["pink", "lavender", "white", "black"],
+    "tags": ["new"],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "bow-mini-pair",
+    "category": "bows",
+    "name": { "uk": "Міні-бантики, пара", "ru": "Мини-бантики, пара", "en": "Mini bows, pair" },
+    "description": {
+      "uk": "Два маленькі бантики на кліпсах — ідеально для дитячих зачісок і хвостиків.",
+      "ru": "Два маленьких бантика на клипсах — идеально для детских причёсок и хвостиков.",
+      "en": "Two little bows on clips — perfect for kids' hairstyles and pigtails."
+    },
+    "price": 90,
+    "colors": ["pink", "lavender", "mint", "yellow"],
+    "tags": [],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "earrings-bow",
+    "category": "earrings",
+    "name": { "uk": "Сережки-бантики", "ru": "Серёжки-бантики", "en": "Bow earrings" },
+    "description": {
+      "uk": "Легкі сережки з атласними бантиками на гіпоалергенних швензах.",
+      "ru": "Лёгкие серёжки с атласными бантиками на гипоаллергенных швензах.",
+      "en": "Light earrings with satin bows on hypoallergenic hooks."
+    },
+    "price": 220,
+    "colors": ["pink", "lavender", "white"],
+    "tags": ["hit"],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "earrings-pearl",
+    "category": "earrings",
+    "name": { "uk": "Сережки «Перлинка»", "ru": "Серёжки «Жемчужинка»", "en": "Pearl drop earrings" },
+    "description": {
+      "uk": "Ніжні підвіски з перлинними намистинами та маленьким бантиком.",
+      "ru": "Нежные подвески с жемчужными бусинами и маленьким бантиком.",
+      "en": "Delicate drops with pearl beads and a tiny bow."
+    },
+    "price": 260,
+    "oldPrice": 300,
+    "colors": ["white", "pink"],
+    "tags": ["sale"],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "earrings-heart",
+    "category": "earrings",
+    "name": { "uk": "Сережки-серденька", "ru": "Серёжки-сердечки", "en": "Heart earrings" },
+    "description": {
+      "uk": "Маленькі серденька пастельних кольорів. Робляться під замовлення.",
+      "ru": "Маленькие сердечки пастельных цветов. Делаются под заказ.",
+      "en": "Little pastel hearts. Made to order."
+    },
+    "price": 190,
+    "colors": ["pink", "lavender", "mint"],
+    "tags": ["new"],
+    "inStock": false,
+    "madeToOrder": true,
+    "images": []
+  },
+  {
+    "id": "clip-bow",
+    "category": "clips",
+    "name": { "uk": "Заколка-автомат з бантиком", "ru": "Заколка-автомат с бантиком", "en": "Barrette with a bow" },
+    "description": {
+      "uk": "Міцна заколка-автомат, прикрашена атласним бантиком. Тримає навіть густе волосся.",
+      "ru": "Крепкая заколка-автомат, украшенная атласным бантиком. Держит даже густые волосы.",
+      "en": "A strong barrette decorated with a satin bow. Holds even thick hair."
+    },
+    "price": 110,
+    "colors": ["pink", "lavender", "white", "black"],
+    "tags": [],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "clip-crab",
+    "category": "clips",
+    "name": { "uk": "Краб для волосся з бантом", "ru": "Краб для волос с бантом", "en": "Claw clip with a bow" },
+    "description": {
+      "uk": "Зручний краб середнього розміру з бантом зі стрічки.",
+      "ru": "Удобный краб среднего размера с бантом из ленты.",
+      "en": "A comfy medium claw clip with a ribbon bow."
+    },
+    "price": 150,
+    "colors": ["pink", "lavender", "peach"],
+    "tags": ["new"],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "clip-mini-set",
+    "category": "clips",
+    "name": { "uk": "Міні-заколочки, 4 шт", "ru": "Мини-заколочки, 4 шт", "en": "Mini clips, set of 4" },
+    "description": {
+      "uk": "Чотири маленькі заколочки різних відтінків в одній палітрі.",
+      "ru": "Четыре маленькие заколочки разных оттенков в одной палитре.",
+      "en": "Four little clips in matching shades."
+    },
+    "price": 130,
+    "colors": ["pink", "lavender"],
+    "tags": [],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "scrunchie-satin",
+    "category": "scrunchies",
+    "name": { "uk": "Атласна резинка", "ru": "Атласная резинка", "en": "Satin scrunchie" },
+    "description": {
+      "uk": "М'яка атласна резинка, не тягне і не ламає волосся.",
+      "ru": "Мягкая атласная резинка, не тянет и не ломает волосы.",
+      "en": "A soft satin scrunchie that doesn't pull or break hair."
+    },
+    "price": 80,
+    "colors": ["pink", "lavender", "white", "mint", "peach", "black"],
+    "tags": ["hit"],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "scrunchie-bow",
+    "category": "scrunchies",
+    "name": { "uk": "Резинка з бантом", "ru": "Резинка с бантом", "en": "Scrunchie with a bow" },
+    "description": {
+      "uk": "Атласна резинка з довгим бантом — і зачіска, і прикраса одночасно.",
+      "ru": "Атласная резинка с длинным бантом — и причёска, и украшение одновременно.",
+      "en": "A satin scrunchie with a long bow — hair tie and accessory in one."
+    },
+    "price": 120,
+    "colors": ["pink", "lavender", "white"],
+    "tags": [],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "scrunchie-trio",
+    "category": "scrunchies",
+    "name": { "uk": "Набір резинок «Пастель», 3 шт", "ru": "Набор резинок «Пастель», 3 шт", "en": "Pastel scrunchie trio" },
+    "description": {
+      "uk": "Три резинки: рожева, лавандова і біла.",
+      "ru": "Три резинки: розовая, лавандовая и белая.",
+      "en": "Three scrunchies: pink, lavender and white."
+    },
+    "price": 210,
+    "oldPrice": 240,
+    "colors": [],
+    "tags": ["sale"],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "set-princess",
+    "category": "sets",
+    "name": { "uk": "Набір «Принцеса»", "ru": "Набор «Принцесса»", "en": "Princess gift set" },
+    "description": {
+      "uk": "Подарунковий набір у коробочці: бантик «Класика», сережки-бантики та атласна резинка. Вигідніше, ніж окремо.",
+      "ru": "Подарочный набор в коробочке: бантик «Классика», серёжки-бантики и атласная резинка. Выгоднее, чем по отдельности.",
+      "en": "Gift box: classic bow, bow earrings and a satin scrunchie. Cheaper than buying separately."
+    },
+    "price": 370,
+    "oldPrice": 420,
+    "includes": ["bow-classic", "earrings-bow", "scrunchie-satin"],
+    "colors": ["pink", "lavender", "white"],
+    "tags": ["hit"],
+    "inStock": true,
+    "images": []
+  },
+  {
+    "id": "set-mini",
+    "category": "sets",
+    "name": { "uk": "Міні-набір для дівчинки", "ru": "Мини-набор для девочки", "en": "Little girl mini set" },
+    "description": {
+      "uk": "Пара міні-бантиків і 4 заколочки в подарунковій упаковці.",
+      "ru": "Пара мини-бантиков и 4 заколочки в подарочной упаковке.",
+      "en": "A pair of mini bows and 4 mini clips, gift-wrapped."
+    },
+    "price": 199,
+    "oldPrice": 220,
+    "includes": ["bow-mini-pair", "clip-mini-set"],
+    "colors": ["pink", "lavender"],
+    "tags": [],
+    "inStock": true,
+    "images": []
+  }
+]
